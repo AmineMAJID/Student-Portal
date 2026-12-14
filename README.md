@@ -6,13 +6,14 @@ Portail universitaire responsive en HTML, CSS et JavaScript natif (ES modules), 
 
 - Connexion e-mail/mot de passe, création de compte étudiant avec confirmation e-mail, réinitialisation et changement du mot de passe, déconnexion.
 - Tableau de bord personnalisé, cours auxquels on est inscrit, calendrier jour/semaine/mois, devoirs et remises de fichiers, notes, présences, ressources privées, annonces et profil.
-- Enseignant : cours attribués, création de devoirs et d’annonces, accès aux remises de ses cours et notation, saisie des présences.
+- Préférences d’interface persistantes : thème clair/sombre et langues français, anglais et arabe avec prise en charge RTL.
+- Enseignant : cours attribués, création de devoirs et d’annonces, accès aux remises et à la notation, saisie des présences et absences par cours; une absence crée une notification privée pour l’étudiant dans sa section Présences & absences.
 - Administration : gestion des cours, séances et inscriptions; création de rôles personnalisés, matrice de permissions, attribution de rôles et d’accès par cours. Rôles préconfigurés : étudiant, enseignant, surveillant et administrateur; les droits sont appliqués par RLS PostgreSQL et Storage.
 - RLS sur les tables de l’application et accès privé aux objets Storage; fichiers de 15 Mo maximum et types restreints.
 
 ## Supabase
 
-Le schéma versionné se trouve dans `supabase/migrations/202612140001_initial_portal.sql`, avec le durcissement des remises dans `supabase/migrations/202612140002_submission_guard.sql`, le RBAC extensible dans `supabase/migrations/202612140003_role_permissions.sql` et le correctif de périmètre RBAC dans `supabase/migrations/202612140004_rbac_scope_hardening.sql`. Les migrations ont été appliquées au projet Supabase existant. Elles configurent les profils créés via Auth, les rôles/permissions granulaires, les contrôles RLS et les deux buckets privés.
+Le schéma versionné se trouve dans `supabase/migrations/202612140001_initial_portal.sql`, avec le durcissement des remises dans `supabase/migrations/202612140002_submission_guard.sql`, le RBAC extensible dans `supabase/migrations/202612140003_role_permissions.sql`, le correctif de périmètre RBAC dans `supabase/migrations/202612140004_rbac_scope_hardening.sql` et les notifications d’absence dans `supabase/migrations/202612140005_absence_notifications.sql`. Les migrations ont été appliquées au projet Supabase existant. Elles configurent les profils créés via Auth, les rôles/permissions granulaires, les contrôles RLS et les deux buckets privés.
 
 Pour le premier compte administrateur, créez et confirmez le compte normalement, puis faites une attribution explicite dans le SQL Editor sécurisé de Supabase :
 
