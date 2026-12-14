@@ -55,8 +55,8 @@ export function applyTranslations(root=document.getElementById('app'),lang=getLa
  if(!root)return;
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=translate('Campus · Portail universitaire',lang);
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
- let node;while((node=walker.nextNode()))node.nodeValue=translate(node.nodeValue,lang);
- root.querySelectorAll('*').forEach(el=>{for(const attr of ['placeholder','aria-label','title'])if(el.hasAttribute(attr))el.setAttribute(attr,translate(el.getAttribute(attr),lang));});
+ let node;while((node=walker.nextNode())){const translated=translate(node.nodeValue,lang);if(translated!==node.nodeValue)node.nodeValue=translated;}
+ root.querySelectorAll('*').forEach(el=>{for(const attr of ['placeholder','aria-label','title'])if(el.hasAttribute(attr)){const original=el.getAttribute(attr),translated=translate(original,lang);if(translated!==original)el.setAttribute(attr,translated);}});
 }
 export function setLanguage(lang){if(!['fr','en','ar'].includes(lang))return;localStorage.setItem('campus-language',lang);applyTranslations();}
 export function observeTranslations(root=document.getElementById('app')){
