@@ -15,11 +15,11 @@ const translations={
  }
 };
 Object.assign(translations.en,{
-  'Attribue un périmètre de cours à un enseignant, surveillant ou rôle personnalisé; les capacités restent pilotées par sa matrice de permissions.':'Assign a course scope to an instructor, supervisor, or custom role; capabilities remain controlled by its permissions matrix.',
+  'Attribue un périmètre de cours à un enseignant, surveillant ou rôle personnalisé; les capacités restent pilotées par sa matrice de permissions.':'Assign a course scope to an instructor, supervisor, or custom role; capabilities remain controlled by its permissions matrix.','Créer le rôle':'Create the role','Évaluation':'Assessment','À remettre':'To submit',
   'Consignes, dates limites et dépôts de travaux.':'Instructions, deadlines, and assignment submissions.','Devoirs & examens':'Assignments & exams','Déposer':'Submit','Enregistrer le rôle':'Save role','Enregistrer les permissions':'Save permissions','Gérer les annonces':'Manage announcements','Gérer les devoirs':'Manage assignments','Gérer les présences':'Manage attendance','Outils accessibles selon le rôle et les autorisations de vos cours.':'Tools available according to your role and course permissions.','Choisir fichier':'Choose file','Tous les statuts':'All statuses','Fichier':'File','Membre':'Member','Profil':'Profile','Remis':'Submitted','Remis le':'Submitted on','Ressources':'Resources','État':'Status','Action':'Action','Barème (points)':'Points possible','Configurez':'Configure','Type':'Type','Date':'Date','Description':'Description','Code':'Code'
 });
 Object.assign(translations.ar,{
-  'Attribue un périmètre de cours à un enseignant, surveillant ou rôle personnalisé; les capacités restent pilotées par sa matrice de permissions.':'خصص نطاق مقرر لمدرس أو مشرف أو دور مخصص؛ وتظل الصلاحيات خاضعة لمصفوفته.',
+  'Attribue un périmètre de cours à un enseignant, surveillant ou rôle personnalisé; les capacités restent pilotées par sa matrice de permissions.':'خصص نطاق مقرر لمدرس أو مشرف أو دور مخصص؛ وتظل الصلاحيات خاضعة لمصفوفته.','Créer le rôle':'إنشاء الدور','Évaluation':'التقييم','À remettre':'مطلوب التسليم',
   'Consignes, dates limites et dépôts de travaux.':'التعليمات والمواعيد النهائية وتسليم الواجبات.','Devoirs & examens':'الواجبات والامتحانات','Déposer':'تسليم','Enregistrer le rôle':'حفظ الدور','Enregistrer les permissions':'حفظ الصلاحيات','Gérer les annonces':'إدارة الإعلانات','Gérer les devoirs':'إدارة الواجبات','Gérer les présences':'إدارة الحضور','Outils accessibles selon le rôle et les autorisations de vos cours.':'الأدوات المتاحة حسب دورك وصلاحيات مقرراتك.','Choisir fichier':'اختيار ملف','Tous les statuts':'جميع الحالات','Fichier':'ملف','Membre':'عضو','Profil':'الملف الشخصي','Remis':'تم التسليم','Remis le':'تاريخ التسليم','Ressources':'الموارد','État':'الحالة','Action':'إجراء','Barème (points)':'الدرجة (نقاط)','Configurez':'اضبط','Type':'النوع','Date':'التاريخ','Description':'الوصف','Code':'الرمز'
 });
 const reverse={};
@@ -35,6 +35,12 @@ export function translate(value,lang=getLanguage()){
   if(greeting&&lang!=='fr')return leading+(lang==='en'?`Hello, ${greeting[1]} 👋`:`مرحباً، ${greeting[1]} 👋`)+trailing;
   const credits=trimmed.match(/^(\d+) crédits?$/);
   if(credits&&lang!=='fr')return leading+(lang==='en'?`${credits[1]} credits`:`${credits[1]} وحدات`)+trailing;
+  const resourceCount=trimmed.match(/^Ressources \((\d+)\)$/);
+  if(resourceCount&&lang!=='fr')return leading+(lang==='en'?`Resources (${resourceCount[1]})`:`الموارد (${resourceCount[1]})`)+trailing;
+  const points=trimmed.match(/^(\d+) pts$/);
+  if(points&&lang!=='fr')return leading+(lang==='en'?`${points[1]} pts`:`${points[1]} نقطة`)+trailing;
+  const sessionsOnly=trimmed.match(/^(\d+) séances$/);
+  if(sessionsOnly&&lang!=='fr')return leading+(lang==='en'?`${sessionsOnly[1]} sessions`:`${sessionsOnly[1]} جلسات`)+trailing;
   const sessions=trimmed.match(/^(\d+) séances enregistrées$/);
   if(sessions&&lang!=='fr')return leading+(lang==='en'?`${sessions[1]} sessions recorded`:`${sessions[1]} جلسات مسجلة`)+trailing;
   const submissions=trimmed.match(/^Remises · (.+)$/);
